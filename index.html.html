@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vegas Golf Championship 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 100%);
+            color: #fff;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(135deg, rgba(255,215,0,0.15) 0%, rgba(0,255,0,0.1) 50%, rgba(255,0,0,0.1) 100%);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid rgba(255,215,0,0.3);
+            box-shadow: 0 0 50px rgba(255,215,0,0.2);
+        }
+        
+        .hero::before {
+            content: '⛳';
+            position: absolute;
+            font-size: 300px;
+            opacity: 0.05;
+            top: -80px;
+            right: -80px;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .dice-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .dice {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%);
+            border: 4px solid #ffd700;
+            border-radius: 10px;
+            position: relative;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4), inset 0 2px 4px rgba(255,255,255,0.3);
+            animation: diceRoll 4s ease-in-out infinite;
+        }
+        
+        .dice:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+        
+        @keyframes diceRoll {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(5deg) scale(1.05); }
+            50% { transform: rotate(-5deg) scale(1.1); }
+            75% { transform: rotate(3deg) scale(1.05); }
+        }
+        
+        .pip {
+            width: 12px;
+            height: 12px;
+            background: #1a1a1a;
+            border-radius: 50%;
+            position: absolute;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .dice-four .pip:nth-child(1) { top: 14px; left: 14px; }
+        .dice-four .pip:nth-child(2) { top: 14px; right: 14px; }
+        .dice-four .pip:nth-child(3) { bottom: 14px; left: 14px; }
+        .dice-four .pip:nth-child(4) { bottom: 14px; right: 14px; }
+        
+        .dice-five .pip:nth-child(1) { top: 14px; left: 14px; }
+        .dice-five .pip:nth-child(2) { top: 14px; right: 14px; }
+        .dice-five .pip:nth-child(3) { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+        .dice-five .pip:nth-child(4) { bottom: 14px; left: 14px; }
+        .dice-five .pip:nth-child(5) { bottom: 14px; right: 14px; }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(10deg); }
+        }
+        
+        .hero h1 {
+            font-size: 3.8em;
+            margin-bottom: 15px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px rgba(255,215,0,0.5), 3px 3px 6px rgba(0,0,0,0.8);
+            background: linear-gradient(45deg, #ffd700, #ffed4e, #ffd700, #ffed4e);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 4s ease-in-out infinite;
+        }
+        
+        @keyframes shimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .hero h2 {
+            font-size: 2em;
+            color: #00ff00;
+            margin-bottom: 30px;
+            text-shadow: 0 0 15px rgba(0,255,0,0.5), 2px 2px 4px rgba(0,0,0,0.8);
+            animation: glow 2s ease-in-out infinite;
+        }
+        
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 15px rgba(0,255,0,0.5), 2px 2px 4px rgba(0,0,0,0.8); }
+            50% { text-shadow: 0 0 25px rgba(0,255,0,0.8), 2px 2px 4px rgba(0,0,0,0.8); }
+        }
+        
+        .hero-details {
+            font-size: 1.4em;
+            margin: 30px auto;
+            padding: 30px;
+            max-width: 700px;
+            background: rgba(0,0,0,0.5);
+            border-radius: 15px;
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255,215,0,0.3);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+        }
+        
+        .hero-details p {
+            margin: 12px 0;
+            line-height: 1.6;
+        }
+        
+        .vegas-lights {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .light {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            animation: blink 1.5s infinite;
+        }
+        
+        .light:nth-child(1) { background: #ff0000; animation-delay: 0s; }
+        .light:nth-child(2) { background: #00ff00; animation-delay: 0.3s; }
+        .light:nth-child(3) { background: #0000ff; animation-delay: 0.6s; }
+        .light:nth-child(4) { background: #ffff00; animation-delay: 0.9s; }
+        .light:nth-child(5) { background: #ff00ff; animation-delay: 1.2s; }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; box-shadow: 0 0 20px currentColor; transform: scale(1); }
+            50% { opacity: 0.3; box-shadow: none; transform: scale(0.8); }
+        }
+        
+        .section {
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,215,0,0.2);
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        }
+        
+        .section:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(255,215,0,0.4);
+            border-color: rgba(255,215,0,0.5);
+        }
+        
+        .section h2 {
+            color: #ffd700;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            border-bottom: 4px solid #ffd700;
+            padding-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-shadow: 0 0 10px rgba(255,215,0,0.3);
+        }
+        
+        .day-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.05) 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-left: 6px solid #ffd700;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .day-card:hover {
+            border-left-width: 12px;
+            padding-left: 36px;
+            box-shadow: 0 8px 25px rgba(255,215,0,0.3);
+        }
+        
+        .day-card h3 {
+            color: #00ff00;
+            font-size: 2em;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(0,255,0,0.3);
+        }
+        
+        .course-details {
+            background: rgba(0,0,0,0.4);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border: 1px solid rgba(255,215,0,0.2);
+        }
+        
+        .course-name {
+            font-size: 1.8em;
+            color: #ffd700;
+            margin-bottom: 10px;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255,215,0,0.3);
+        }
+        
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .detail-item {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #00ff00;
+            transition: all 0.3s ease;
+        }
+        
+        .detail-item:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateX(5px);
+        }
+        
+        .detail-label {
+            color: #ffd700;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+        }
+        
+        .side-games {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .game-card {
+            background: linear-gradient(135deg, rgba(0,255,0,0.2) 0%, rgba(0,200,0,0.1) 100%);
+            padding: 25px;
+            border-radius: 15px;
+            border: 3px solid #00ff00;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,255,0,0.2);
+        }
+        
+        .game-card:hover {
+            transform: scale(1.05) rotate(1deg);
+            box-shadow: 0 0 30px rgba(0,255,0,0.6);
+            border-color: #00ff00;
+        }
+        
+        .game-card h4 {
+            color: #ffd700;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(255,215,0,0.3);
+        }
+        
+        .prize-box {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 50%, #ffd700 100%);
+            color: #1a472a;
+            padding: 35px;
+            border-radius: 20px;
+            text-align: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 30px 0;
+            box-shadow: 0 10px 40px rgba(255,215,0,0.5);
+            animation: pulse 2s ease-in-out infinite;
+            border: 4px solid #ff8c00;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 10px 40px rgba(255,215,0,0.5); }
+            50% { transform: scale(1.03); box-shadow: 0 15px 50px rgba(255,215,0,0.7); }
+        }
+        
+        .budget-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+        
+        .budget-table th,
+        .budget-table td {
+            padding: 18px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .budget-table th {
+            background: linear-gradient(135deg, rgba(255,215,0,0.4) 0%, rgba(255,215,0,0.2) 100%);
+            color: #ffd700;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        
+        .budget-table tr {
+            transition: all 0.3s ease;
+        }
+        
+        .budget-table tr:hover {
+            background: rgba(255,215,0,0.15);
+            transform: scale(1.01);
+        }
+        
+        .budget-table a {
+            color: #ffd700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .budget-table a:hover {
+            color: #ffed4e;
+            text-shadow: 0 0 10px rgba(255,215,0,0.5);
+        }
+        
+        .highlight {
+            color: #ffd700;
+            font-weight: bold;
+            text-shadow: 0 0 5px rgba(255,215,0,0.3);
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 60px 20px;
+            font-size: 1.2em;
+            background: linear-gradient(135deg, rgba(255,215,0,0.15) 0%, rgba(0,0,0,0.5) 100%);
+            border-radius: 20px;
+            margin-top: 40px;
+            border: 3px solid rgba(255,215,0,0.3);
+        }
+        
+        .alert-box {
+            background: rgba(0,255,0,0.15);
+            border-left: 5px solid #00ff00;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .alternate-option {
+            background: rgba(0,255,0,0.15);
+            border-left: 4px solid #00ff00;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .evening-vibes {
+            background: rgba(255,215,0,0.2);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 2px solid rgba(255,215,0,0.3);
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2em;
+            }
+            
+            .hero h2 {
+                font-size: 1.5em;
+            }
+            
+            .section h2 {
+                font-size: 1.8em;
+            }
+            
+            .dice-container {
+                gap: 15px;
+            }
+            
+            .dice {
+                width: 50px;
+                height: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <div class="dice-container">
+                <div class="dice dice-four">
+                    <div class="pip"></div>
+                    <div class="pip"></div>
+                    <div class="pip"></div>
+                    <div class="pip"></div>
+                </div>
+                <h1>FOUR FIVE STICKS<br>VEGAS 2026</h1>
+                <div class="dice dice-five">
+                    <div class="pip"></div>
+                    <div class="pip"></div>
+                    <div class="pip"></div>
+                    <div class="pip"></div>
+                    <div class="pip"></div>
+                </div>
+            </div>
+            <h2>What Happens in Vegas... Gets Recorded on the Leaderboard!</h2>
+            <div class="vegas-lights">
+                <div class="light"></div>
+                <div class="light"></div>
+                <div class="light"></div>
+                <div class="light"></div>
+                <div class="light"></div>
+            </div>
+            <div class="hero-details">
+                <p><strong>📅 May 22-24, 2026</strong> (Memorial Day Weekend)</p>
+                <p><strong>🏨 Home Base:</strong> ARIA Resort & Casino / Park MGM</p>
+                <p><strong>👥 The Squad:</strong> 8-10 Golfers | 4-5 Teams of 2</p>
+                <p><strong>⛳ Format:</strong> 3-Day Best Ball Championship</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span style="font-size: 1.2em;">🏌️</span>THE CHAMPIONSHIP ROUNDS</h2>
+            
+            <div class="day-card">
+                <h3>🎲 FRIDAY, MAY 22 - CRAPS ROUND: Come Out Roll</h3>
+                <div class="course-details">
+                    <div class="course-name">Las Vegas Golf Club</div>
+                    <p style="font-style: italic; margin-bottom: 15px;">The Historic Warm-Up - Est. 1938</p>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <span class="detail-label">⏰ Tee Time</span>
+                            11:00 AM
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">📍 Distance</span>
+                            12 minutes from Aria
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">📊 Par / Yards</span>
+                            72 / 6,631 yards
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">💰 Price</span>
+                            $50-90 per player
+                        </div>
+                    </div>
+                    
+                    <div class="alternate-option">
+                        <p style="color: #00ff00; font-weight: bold; margin-bottom: 10px;">🔄 ALTERNATE OPTION:</p>
+                        <p><strong>Rhodes Ranch Golf Club</strong> - 20 min from Aria | Par 72, 6,909 yards | $80-130 | Pete Dye design with challenging layout</p>
+                    </div>
+                </div>
+                <div class="evening-vibes">
+                    <strong>🌆 Evening Vibes:</strong> Clubhouse lunch → Clean up → Gambling & drinks → Dinner → Casino action 🎰
+                </div>
+            </div>
+
+            <div class="day-card">
+                <h3>🃏 SATURDAY, MAY 23 - BLACKJACK ROUND: Double Down</h3>
+                <div class="course-details">
+                    <div class="course-name">Paiute Golf Resort</div>
+                    <p style="font-style: italic; margin-bottom: 15px;">The Desert Showdown - Top 100 Public Course</p>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <span class="detail-label">⏰ Tee Time</span>
+                            11:00 AM
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">📍 Distance</span>
+                            30 minutes from Aria
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">📊 Par / Yards</span>
+                            72 / 7,158 yards
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">💰 Price</span>
+                            $100-200 per player
+                        </div>
+                    </div>
+                </div>
+                <div class="evening-vibes">
+                    <strong>🎉 Evening Vibes:</strong> Clubhouse lunch → Back by 3PM → Clean up → Gambling & drinks → Dinner (Carbone or Catch) → Big night out (clubs/shows) 🍾
+                </div>
+            </div>
+
+            <div class="day-card">
+                <h3>🎰 SUNDAY, MAY 24 - ROULETTE ROUND: $100 on Black</h3>
+                <div class="course-details">
+                    <div class="course-name">Las Vegas National Golf Club</div>
+                    <p style="font-style: italic; margin-bottom: 15px;">The Historic Closer - Former PGA Tour Venue</p>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <span class="detail-label">⏰ Tee Time</span>
+                            11:30 AM
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">📍 Distance</span>
+                            15 minutes from Aria
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">📊 Par / Yards</span>
+                            71 / 6,815 yards
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">💰 Price</span>
+                            $100-175 per player
+                        </div>
+                    </div>
+                    
+                    <div class="alternate-option">
+                        <p style="color: #00ff00; font-weight: bold; margin-bottom: 10px;">🔄 ALTERNATE OPTION:</p>
+                        <p><strong>Angel Park Golf Club</strong> - 25 min from Aria | Mountain Course: Par 71, 6,722 yards | $90-150 | Arnold Palmer design, two 18-hole courses available</p>
+                    </div>
+                </div>
+                <div class="evening-vibes">
+                    <strong>🏆 Championship Day:</strong> Awards lunch → Tournament ceremony → Trophy presentation → Final night celebration → Departure prep 🥂
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span style="font-size: 1.2em;">🎮</span>WHERE THE MONEY CHANGES HANDS</h2>
+            
+            <div class="side-games">
+                <div class="game-card">
+                    <h4>🔥 Team Skins (All 3 Rounds)</h4>
+                    <p style="line-height: 1.8;"><strong>The Rules:</strong> Lowest team score wins the hole</p>
+                    <p style="line-height: 1.8;"><strong>The Bet:</strong> $10 per team per hole</p>
+                    <p style="line-height: 1.8;"><strong>The Prize:</strong> Win the skin or it carries over</p>
+                    <p style="line-height: 1.8;"><strong>Potential Pot:</strong> MASSIVE 💰</p>
+                    <p style="margin-top: 15px; color: #ffd700; font-style: italic;">Main event - every hole, every round!</p>
+                </div>
+
+                <div class="game-card">
+                    <h4>🎯 Closest to the Pin (Survival)</h4>
+                    <p style="line-height: 1.8;"><strong>The Rules:</strong> Hit the green on Par 3s, you're still in. Miss one and you're OUT.</p>
+                    <p style="line-height: 1.8;"><strong>The Bet:</strong> $10 per person</p>
+                    <p style="line-height: 1.8;"><strong>The Prize:</strong> Pot split amongst survivors</p>
+                    <p style="line-height: 1.8;"><strong>Buybacks:</strong> 2 max (get back in after missing)</p>
+                    <p style="margin-top: 15px; color: #ffd700; font-style: italic;">12 Par 3s over 3 days - can you survive them all?</p>
+                </div>
+
+                <div class="game-card" style="background: linear-gradient(135deg, rgba(255,215,0,0.3) 0%, rgba(255,215,0,0.15) 100%); border: 3px solid #ffd700;">
+                    <h4>💸 Other Side Bets</h4>
+                    <p style="font-size: 1.3em; font-weight: bold; color: #ffd700; margin: 15px 0;">Strongly Encouraged</p>
+                    <p style="line-height: 1.8;">Get creative! Longest putt, worst shot, most bunkers, sand saves, birdies, bogeys... anything goes.</p>
+                    <p style="margin-top: 15px; color: #00ff00; font-style: italic;">What happens on the course, stays in the group chat 💬</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span style="font-size: 1.2em;">🏆</span>TOURNAMENT FORMAT & PRIZES</h2>
+            
+            <div style="background: rgba(0,0,0,0.4); padding: 30px; border-radius: 15px; margin: 25px 0; border: 2px solid rgba(255,215,0,0.3);">
+                <h3 style="color: #ffd700; font-size: 1.8em; margin-bottom: 20px;">📋 How It Works: Best Ball Format</h3>
+                <p style="font-size: 1.15em; line-height: 1.9;">
+                    <strong>Daily Competition:</strong> Each team of 2 plays their own balls. On every hole, you take the BEST score between your two players. 
+                </p>
+                <div style="background: rgba(255,215,0,0.2); padding: 20px; border-radius: 10px; margin: 20px 0; border: 2px solid rgba(255,215,0,0.4);">
+                    <strong style="font-size: 1.1em;">Example:</strong><br><br>
+                    Hole 1 (Par 4): Player A scores 5, Player B scores 6 → <span class="highlight">Team score: 5</span><br>
+                    Hole 2 (Par 3): Player A scores 4, Player B scores 3 → <span class="highlight">Team score: 3</span>
+                </div>
+                <p style="font-size: 1.15em; margin-top: 20px; line-height: 1.9;">
+                    <strong>Why This Format Rocks:</strong> Beginners don't slow down play. Everyone stays engaged. Pressure is shared. Bad holes get erased by your partner's heroics! 🎯
+                </p>
+            </div>
+
+            <div class="prize-box">
+                🏆 WEEKEND CHAMPIONS 🏆<br><br>
+                Golf Shirt Designed by Geb<br>
+                (Paid by Losers)<br>
+                <div style="margin-top: 15px; font-size: 0.9em;">+ Eternal Bragging Rights</div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin-top: 30px;">
+                <div style="background: rgba(0,255,0,0.2); padding: 25px; border-radius: 12px; border: 3px solid #00ff00;">
+                    <h4 style="color: #ffd700; margin-bottom: 15px; font-size: 1.4em;">🥇 Daily Winners</h4>
+                    <p style="line-height: 1.8;">Drinks paid by losers that evening</p>
+                    <p style="color: #00ff00; margin-top: 15px; font-weight: bold;">Daily glory + free booze</p>
+                </div>
+
+                <div style="background: rgba(255,0,0,0.2); padding: 25px; border-radius: 12px; border: 3px solid #ff6b6b;">
+                    <h4 style="color: #ffd700; margin-bottom: 15px; font-size: 1.4em;">💩 Last Place</h4>
+                    <p style="line-height: 1.8;">TBD - Something Shameful/Costly</p>
+                    <p style="color: #ff6b6b; margin-top: 15px; font-weight: bold;">The punishment fits the crime</p>
+                </div>
+
+                <div style="background: rgba(255,215,0,0.2); padding: 25px; border-radius: 12px; border: 3px solid #ffd700;">
+                    <h4 style="color: #ffd700; margin-bottom: 15px; font-size: 1.4em;">💵 Side Game Winners</h4>
+                    <p style="line-height: 1.8;">Cash prizes paid out daily</p>
+                    <p style="color: #ffd700; margin-top: 15px; font-weight: bold;">Keep what you kill</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span style="font-size: 1.2em;">⛳</span>ALL VEGAS GOLF COURSES - THE FULL MENU</h2>
+            
+            <p style="font-size: 1.1em; margin-bottom: 25px; color: #ffd700;">Can't decide? Here's every course worth playing in Vegas with all the details you need.</p>
+            
+            <table class="budget-table">
+                <thead>
+                    <tr>
+                        <th>Course Name</th>
+                        <th>Distance from Aria</th>
+                        <th>Par / Yards</th>
+                        <th>Price Range</th>
+                        <th>Notable Info</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><a href="https://www.paiutegolfresort.com" target="_blank" style="color: #ffd700; text-decoration: none;">⛰️ Paiute Golf Resort</a></td>
+                        <td>30 min</td>
+                        <td>72 / 7,158</td>
+                        <td>$100-200</td>
+                        <td>Top 100 public course, dramatic desert views</td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://www.balihaigolfclub.com" target="_blank" style="color: #ffd700; text-decoration: none;">🌴 Bali Hai Golf Club</a></td>
+                        <td>10 min</td>
+                        <td>71 / 7,002</td>
+                        <td>$150-250</td>
+                        <td>MGM affiliated, tropical theme, on the Strip</td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://www.tpc.com/lasvegas" target="_blank" style="color: #ffd700; text-decoration: none;">🏆 TPC Las Vegas</a></td>
+                        <td>30 min</td>
+                        <td>71 / 7,081</td>
+                        <td>$175-275</td>
+                        <td>PGA Tour venue, championship caliber</td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://www.lasvegasnational.com" target="_blank" style="color: #ffd700; text-decoration: none;">🎖️ Las Vegas National</a></td>
+                        <td>15 min</td>
+                        <td>71 / 6,815</td>
+                        <td>$100-175</td>
+                        <td>Historic PGA Tour venue, great value</td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://www.rhodesranchgolf.com" target="_blank" style="color: #ffd700; text-decoration: none;">🏜️ Rhodes Ranch Golf Club</a></td>
+                        <td>20 min</td>
+                        <td>72 / 6,909</td>
+                        <td>$80-130</td>
+                        <td>Pete Dye design, challenging layout</td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://www.angelpark.com" target="_blank" style="color: #ffd700; text-decoration: none;">👼 Angel Park Golf Club</a></td>
+                        <td>25 min</td>
+                        <td>70-71 / 6,500-6,700</td>
+                        <td>$90-150</td>
+                        <td>Arnold Palmer design, 2 courses + par-3</td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://www.lasvegasgolf.com" target="_blank" style="color: #ffd700; text-decoration: none;">📜 Las Vegas Golf Club</a></td>
+                        <td>12 min</td>
+                        <td>72 / 6,631</td>
+                        <td>$50-90</td>
+                        <td>Est. 1938, budget friendly, wide fairways</td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://www.arroyo-golf.com" target="_blank" style="color: #ffd700; text-decoration: none;">🏔️ Arroyo Golf Club</a></td>
+                        <td>25 min</td>
+                        <td>72 / 7,100</td>
+                        <td>$100-200</td>
+                        <td>At Red Rock Casino, Arnold Palmer design</td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://www.legacygc.com" target="_blank" style="color: #ffd700; text-decoration: none;">💎 Legacy Golf Club</a></td>
+                        <td>25 min</td>
+                        <td>72 / 7,233</td>
+                        <td>$100-175</td>
+                        <td>Arthur Hills design, elevation changes</td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://www.desertpinesgolf.com" target="_blank" style="color: #ffd700; text-decoration: none;">🌲 Desert Pines Golf Club</a></td>
+                        <td>20 min</td>
+                        <td>71 / 6,810</td>
+                        <td>$80-140</td>
+                        <td>Carolina-style in desert, unique layout</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section" style="text-align: center;">
+            <div style="font-size: 1.5em; margin: 30px 0; padding: 25px; background: rgba(255,215,0,0.2); border-radius: 15px; border: 2px solid rgba(255,215,0,0.3);">
+                <strong>MAY 22-24, 2026</strong><br>
+                <span style="color: #00ff00;">The Four Five Sticks Inaugural Golf Weekend Awaits</span>
+            </div>
+
+            <p style="font-size: 1.1em; color: #ffd700; margin-top: 30px; line-height: 1.8;">
+                What happens in Vegas gets recorded on the leaderboard. Forever. 📊<br><br>
+                <em>Are you ready to become a legend?</em>
+            </p>
+
+            <div style="margin-top: 40px; font-size: 0.9em; opacity: 0.7;">
+                <p>🏌️ Hit 'em straight. Putt 'em true. Talk that trash. 🏌️</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
